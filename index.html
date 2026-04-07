@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World - MGMT 342 - Bengals Legends</title>
+    <style>
+        :root {
+            --bengals-orange: #FB4F14;
+            --bengals-black: #000000;
+            --white: #FFFFFF;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            margin: 0;
+            background-color: var(--bengals-black);
+            color: var(--white);
+            text-align: center;
+            min-height: 100vh;
+        }
+        .container {
+            border: 4px solid var(--bengals-orange);
+            padding: 2rem;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(251, 79, 20, 0.2);
+            max-width: 800px;
+            width: 90%;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--bengals-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .course-info {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            border-bottom: 1px solid var(--bengals-orange);
+            padding-bottom: 1rem;
+        }
+        .legends-section {
+            text-align: left;
+            margin-top: 2rem;
+        }
+        .legends-section h2 {
+            color: var(--bengals-orange);
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .player-list {
+            list-style: none;
+            padding: 0;
+        }
+        .player-item {
+            background: rgba(251, 79, 20, 0.1);
+            margin: 10px 0;
+            padding: 15px;
+            border-left: 5px solid var(--bengals-orange);
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+        .player-item:hover {
+            transform: translateX(10px);
+            background: rgba(251, 79, 20, 0.2);
+        }
+        .player-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: block;
+        }
+        .player-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        button {
+            background-color: var(--bengals-orange);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+        button:hover {
+            background-color: var(--white);
+            color: var(--bengals-black);
+            transform: translateY(-3px);
+        }
+        #message {
+            margin-top: 1.5rem;
+            font-style: italic;
+            height: 1.5rem;
+            color: var(--bengals-orange);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello World</h1>
+        <div class="course-info">
+            <p>MGMT 342 | Professor Humphrey</p>
+        </div>
+
+        <div class="legends-section">
+            <h2>Cincinnati Bengals Legends</h2>
+            <ul class="player-list">
+                <li class="player-item">
+                    <span class="player-name">1. Anthony Muñoz (OT)</span>
+                    <span class="player-desc">The greatest left tackle in NFL history and the franchise's first Hall of Famer.</span>
+                </li>
+                <li class="player-item">
+                    <span class="player-name">2. Ken Anderson (QB)</span>
+                    <span class="player-desc">1981 NFL MVP who led the Bengals to their first Super Bowl appearance.</span>
+                </li>
+                <li class="player-item">
+                    <span class="player-name">3. Ken Riley (CB)</span>
+                    <span class="player-desc">Hall of Famer with 65 career interceptions, ranking 5th in NFL history.</span>
+                </li>
+                <li class="player-item">
+                    <span class="player-name">4. Boomer Esiason (QB)</span>
+                    <span class="player-desc">1988 NFL MVP and leader of the high-powered "No-Huddle" offense.</span>
+                </li>
+                <li class="player-item">
+                    <span class="player-name">5. Chad "Ochocinco" Johnson (WR)</span>
+                    <span class="player-desc">The franchise's all-time leader in receptions, yards, and receiving touchdowns.</span>
+                </li>
+            </ul>
+        </div>
+
+        <button id="actionButton">Who Dey!</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        const button = document.getElementById('actionButton');
+        const messageDiv = document.getElementById('message');
+        const facts = [
+            "Bengals was founded by Paul Brown in 1967! 🐅",
+            "The Jungle (Paycor Stadium) is one of the toughest places to play! 🏟️",
+            "Ickey Woods invented the 'Ickey Shuffle' in 1988! 💃",
+            "Joe Burrow led us to Super Bowl LVI in 2021! 🚀",
+            "Who Dey! We're ready for the next championship run! 🏆"
+        ];
+        
+        button.addEventListener('click', () => {
+            const randomFact = facts[Math.floor(Math.random() * facts.length)];
+            messageDiv.textContent = randomFact;
+            
+            // Interaction feedback
+            button.style.backgroundColor = '#FFFFFF';
+            button.style.color = '#000000';
+            setTimeout(() => {
+                button.style.backgroundColor = '#FB4F14';
+                button.style.color = '#FFFFFF';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
